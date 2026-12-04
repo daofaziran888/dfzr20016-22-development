@@ -3,15 +3,15 @@ export function notify(message, error = false) {
   $("status").textContent = message;
   $("status").classList.toggle("error", error);
 }
-export async function api(path, data) {
+export async function api(path, data, method) {
   const response = await fetch(
     path,
-    data === undefined
+    data === undefined && !method
       ? {}
       : {
-          method: "POST",
+          method: method || "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
+          body: data === undefined ? undefined : JSON.stringify(data),
         },
   );
   if (!response.ok) {

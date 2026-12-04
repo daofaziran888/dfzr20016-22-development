@@ -151,3 +151,49 @@ body {
   --accent: #574683;
   background: #f4f1f6;
 }
+.muted {
+  color: var(--muted);
+}
+.source-filter {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+.source-filter legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+.source-filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  margin: 4px 16px 4px 0;
+}
+.source-filter input {
+  width: auto;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+.pager button {
+  min-height: 40px;
+  padding: 6px 14px;
+}
+#candidates article {
+  border: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+#submit-form {
+  margin-top: 8px;
+}
+#submit-form button {
+  width: 100%;
+}

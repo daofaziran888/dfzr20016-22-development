@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#166554"><title>案例冲突复核 · 客服意图自动分拣台</title><link rel="stylesheet" href="./desk.css">
+</head><body><main><header><a href="/desk/index.html">返回分析台</a><h1>案例冲突复核</h1>
+<p>检索当前咨询的相似参考，挑出文本接近但主题不同的两份依据发起人工复核。只呈现已确认证据，选中项按来源编号稳定绑定。</p></header>
+<output id="status" aria-live="polite"></output>
+
+<section>
+  <h2>1. 检索参考依据</h2>
+  <form id="search-form">
+    <label>当前咨询原文
+      <textarea id="inquiry-text" minlength="2" maxlength="1500" required
+        placeholder="例如：登录页面收不到验证码"></textarea></label>
+    <fieldset class="source-filter">
+      <legend>来源（确认状态固定为「已确认」）</legend>
+      <label><input type="checkbox" name="source" value="咨询记录" checked> 咨询记录</label>
+      <label><input type="checkbox" name="source" value="正式案例" checked> 正式案例</label>
+    </fieldset>
+    <button>检索相似依据</button>
+  </form>
+  <p id="search-meta" class="muted"></p>
+</section>
+
+<section id="result-section" hidden>
+  <h2>2. 选择两份主题不同的依据</h2>
+  <p class="muted">已选 <strong id="pick-count">0</strong>/2，绑定键不会因同分换页改变。</p>
+  <div id="candidates"></div>
+  <div class="pager">
+    <button type="button" id="prev-page" class="secondary">上一页</button>
+    <span id="page-info" class="muted"></span>
+    <button type="button" id="next-page" class="secondary">下一页</button>
+  </div>
+  <form id="submit-form">
+    <button id="submit-btn" disabled>发起案例冲突复核</button>
+  </form>
+</section>
+
+<section>
+  <h2>3. 我的复核单</h2>
+  <div id="tickets"></div>
+</section>
+
+</main><script type="module" src="./conflict.js"></script></body></html>
